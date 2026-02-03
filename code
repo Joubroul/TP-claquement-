@@ -1,0 +1,48 @@
+const int micPin = A0; 
+const int ledVerte = 2;
+const int ledJaune = 3;
+const int ledRouge = 4;
+const int seuil = 600; 
+const int dureeIntervalle = 1000; 
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(ledJaune, OUTPUT); 
+  pinMode(ledRouge, OUTPUT); 
+  pinMode(ledVerte, OUTPUT); 
+}
+
+void loop() {
+  int compteur = 0;
+  unsigned long startTime = millis();
+
+  
+  while (millis() - startTime < dureeIntervalle) {
+    
+    int valeur = analogRead(micPin); 
+    
+    
+    if (valeur > seuil) { 
+      compteur++; 
+      delay(150); 
+    }
+  }
+
+  
+  digitalWrite(ledVerte, LOW);
+  digitalWrite(ledJaune, LOW);
+  digitalWrite(ledRouge, LOW);
+
+  
+  if (compteur == 1) 
+    digitalWrite(ledVerte, HIGH);
+  else if (compteur == 2) 
+    digitalWrite(ledJaune, HIGH);
+  else if (compteur >= 3) 
+    digitalWrite(ledRouge, HIGH);
+
+  Serial.print("Claquements : ");
+  Serial.println(compteur);
+  delay(500); // pause avant le prochain intervalle
+}
+
